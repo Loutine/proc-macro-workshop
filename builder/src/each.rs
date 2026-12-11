@@ -1,6 +1,6 @@
 use syn::{
     parse::{Parse, ParseStream},
-    Field, LitStr, Token,
+    LitStr, Token,
 };
 
 mod kw {
@@ -8,16 +8,16 @@ mod kw {
 }
 
 pub struct Each {
-    each: kw::each,
-    eq: Token![=],
+    _each: kw::each,
+    _eq: Token![=],
     pub arg: LitStr,
 }
 
 impl Parse for Each {
     fn parse(input: ParseStream) -> syn::Result<Self> {
         Ok(Each {
-            each: input.parse()?,
-            eq: input.parse()?,
+            _each: input.parse()?,
+            _eq: input.parse()?,
             arg: input.parse()?,
         })
     }

@@ -10,6 +10,18 @@
 //
 // From the perspective of a user of this crate, they get all the necessary APIs
 // (macro, trait, struct) through the one bitfield crate.
+pub mod checks;
 pub use bitfield_impl::bitfield;
-
+pub use bitfield_impl::BitfieldSpecifier;
+extern crate self as bitfield;
+use bitfield_impl::bitsbuilder;
 // TODO other things
+
+pub trait Specifier {
+    const BITS: usize;
+    type Output;
+    fn from_u64(val: u64) -> Self::Output;
+    fn into_u64(val: Self::Output) -> u64;
+}
+
+bitsbuilder! {64}
